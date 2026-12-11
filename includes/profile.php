@@ -360,6 +360,11 @@ function pmpromc_edit_member_user_fields_save() {
 		return;
 	}
 
+	// Make sure the current user can edit this user, matching PMPro's user fields save.
+	if ( ! current_user_can( 'edit_user', $user_id ) ) {
+		return;
+	}
+
 	// User fields panels can't change the email address, so the current user data is passed as the old user data.
 	// pmpromc_profile_update() respects the "Update on Profile Save" setting and the pmpromc_profile_update filter.
 	pmpromc_profile_update( $user_id, $user );
