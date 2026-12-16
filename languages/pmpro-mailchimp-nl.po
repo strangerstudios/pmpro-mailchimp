@@ -2,44 +2,44 @@
 # This file is distributed under the same license as the Paid Memberships Pro - Mailchimp Add On plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Paid Memberships Pro - Mailchimp Add On 2.4.4\n"
-"Report-Msgid-Bugs-To: info@paidmembershipspro.com\n"
-"Last-Translator: Paid Memberships Pro <info@paidmembershipspro.com>\n"
-"Language-Team: Paid Memberships Pro <info@paidmembershipspro.com>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-19T15:05:38+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: Paid Memberships Pro <info@paidmembershipspro.com>\n"
+"Last-Translator: Paid Memberships Pro <info@paidmembershipspro.com>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-16T15:02:03+00:00\n"
+"Project-Id-Version: Paid Memberships Pro - Mailchimp Add On 2.4.5\n"
+"Report-Msgid-Bugs-To: info@paidmembershipspro.com\n"
 "X-Domain: pmpro-mailchimp\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #: includes/functions.php:197
-#: includes/profile.php:93
 #: includes/functions.php:201
+#: includes/profile.php:93
 #: includes/profile.php:97
 msgid "Opt-In Mailing List"
 msgstr "Opt-In mailinglijst"
 
 #: includes/functions.php:195
-#: includes/profile.php:91
 #: includes/functions.php:199
+#: includes/profile.php:91
 #: includes/profile.php:95
 msgid "Opt-In Mailing Lists"
 msgstr "Opt-In mailinglijsten"
 
 #. Author URI of the plugin
-#: pmpro-mailchimp.php
+#: pmpro-mailchimp.php:8
 msgid "https://www.paidmembershipspro.com"
 msgstr "https://www.paidmembershipspro.com"
 
 #. Author of the plugin
-#: pmpro-mailchimp.php
+#: pmpro-mailchimp.php:7
 msgid "Paid Memberships Pro"
 msgstr "Paid Memberships Pro"
 
 #. Plugin URI of the plugin
-#: pmpro-mailchimp.php
+#: pmpro-mailchimp.php:4
 msgid "https://www.paidmembershipspro.com/add-ons/pmpro-mailchimp-integration/"
 msgstr "https://www.paidmembershipspro.com/add-ons/pmpro-mailchimp-integration/"
 
@@ -132,12 +132,12 @@ msgid "Error while communicating with the Mailchimp servers."
 msgstr "Fout bij het communiceren met de Mailchimp servers."
 
 #. Description of the plugin
-#: pmpro-mailchimp.php
+#: pmpro-mailchimp.php:5
 msgid "Sync your WordPress users and members with Mailchimp audiences."
 msgstr "Synchroniseer je WordPress gebruikers en leden met MailChimp lijsten."
 
 #. Plugin Name of the plugin
-#: pmpro-mailchimp.php
+#: pmpro-mailchimp.php:3
 msgid "Paid Memberships Pro - Mailchimp Add On"
 msgstr "Paid Memberships Pro - MailChimp Add On"
 
@@ -303,15 +303,15 @@ msgid "PMPro is installed."
 msgstr "PMPro is geïnstalleerd."
 
 #: includes/functions.php:209
-#: includes/profile.php:105
 #: includes/functions.php:213
+#: includes/profile.php:105
 #: includes/profile.php:109
 msgid "Join our mailing list."
 msgstr "Abonneer je op onze maillijst."
 
 #: includes/functions.php:207
-#: includes/profile.php:103
 #: includes/functions.php:211
+#: includes/profile.php:103
 #: includes/profile.php:107
 msgid "Join one or more of our mailing lists."
 msgstr "Abonneer je op één of meer van onze maillijsten."
