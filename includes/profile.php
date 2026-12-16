@@ -319,3 +319,54 @@ function pmpromc_profile_update( $user_id, $old_user_data ) {
 	}
 }
 add_action( 'profile_update', 'pmpromc_profile_update', 20, 2 );
+
+/**
+ * Update Mailchimp when user fields are saved from the PMPro Edit Member screen.
+ *
+ * PMPro's user fields panels save directly to user meta without firing profile_update,
+ * so we detect when a user fields panel was saved and run the same update as a profile save.
+ *
+ * Runs at priority 20 to fire after PMPro's save at priority 10.
+ *
+ * @since TBD
+ */
+function pmpromc_edit_member_user_fields_save() {
+	// Only act on the PMPro Edit Member page.
+	if ( empty( $_REQUEST['page'] ) || 'pmpro-member' !== $_REQUEST['page'] ) {
+		return;
+	}
+
+	// Only act on POST requests.
+	if ( empty( $_POST ) ) {
+		return;
+	}
+
+	// Only act when a user fields panel is being saved.
+	$panel_slug = isset( $_REQUEST['pmpro_member_edit_panel'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['pmpro_member_edit_panel'] ) ) : '';
+	if ( empty( $panel_slug ) || 0 !== strpos( $panel_slug, 'user-fields-' ) ) {
+		return;
+	}
+
+	// Verify the panel nonce.
+	$nonce = isset( $_REQUEST['pmpro_member_edit_saved_panel_nonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['pmpro_member_edit_saved_panel_nonce'] ) ) : '';
+	if ( empty( $nonce ) || ! wp_verify_nonce( $nonce, 'pmpro_member_edit_saved_panel_' . $panel_slug ) ) {
+		return;
+	}
+
+	// Get the user.
+	$user_id = isset( $_REQUEST['user_id'] ) ? intval( wp_unslash( $_REQUEST['user_id'] ) ) : 0;
+	$user    = empty( $user_id ) ? false : get_userdata( $user_id );
+	if ( empty( $user ) ) {
+		return;
+	}
+
+	// Make sure the current user can edit this user, matching PMPro's user fields save.
+	if ( ! current_user_can( 'edit_user', $user_id ) ) {
+		return;
+	}
+
+	// User fields panels can't change the email address, so the current user data is passed as the old user data.
+	// pmpromc_profile_update() respects the "Update on Profile Save" setting and the pmpromc_profile_update filter.
+	pmpromc_profile_update( $user_id, $user );
+}
+add_action( 'admin_init', 'pmpromc_edit_member_user_fields_save', 20 );
