@@ -328,7 +328,7 @@ add_action( 'profile_update', 'pmpromc_profile_update', 20, 2 );
  *
  * Runs at priority 20 to fire after PMPro's save at priority 10.
  *
- * @since TBD
+ * @since 2.4.5
  */
 function pmpromc_edit_member_user_fields_save() {
 	// Only act on the PMPro Edit Member page.
