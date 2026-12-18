@@ -3,7 +3,7 @@ Contributors: strangerstudios, dlparker1005, paidmembershipspro
 Tags: paid memberships pro, pmpro, mailchimp, email marketing
 Requires at least: 5.4
 Tested up to: 7.2
-Stable tag: 2.4.5
+Stable tag: 2.4.6
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -65,6 +65,10 @@ Please visit [our support site at https://www.paidmembershipspro.com](https://ww
 2. Specific settings for Membership Levels and Audiences.
 
 == Changelog ==
+= 2.4.6 - 2026-12-18 =
+* SECURITY: Values in the member CSV export that start with a spreadsheet formula character are now prefixed with a single quote so they are not run as formulas. #159 (@dparker1005)
+* BUG FIX: Fixed values containing a double quote being written incorrectly in the member CSV export. #159 (@dparker1005)
+
 = 2.4.5 - 2026-12-16 =
 * ENHANCEMENT: Mailchimp is now updated when user fields are saved on the Edit Member screen, respecting the "Update on Profile Save" setting. #158 (@dwanjuki)
 
